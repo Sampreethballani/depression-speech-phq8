@@ -8,6 +8,8 @@ from __future__ import annotations
 
 import hashlib
 import json
+import subprocess
+import sys
 import tempfile
 from pathlib import Path
 
@@ -290,3 +292,45 @@ def test_overlapping_partitions_are_rejected():
         leakage_report(df, {"train": np.array([0, 1]),
                             "dev": np.array([2]),
                             "test": np.array([3])}, "broken")
+
+
+# ---------------------------------------------------------------------------
+# Packaging: a source file that git ignores never reaches the deploy host.
+# depression_speech/tone.py was ignored by a scratch-file pattern ("tone.py"
+# with no leading slash), so the Render build imported a package without it
+# and failed with "cannot import name 'tone'".
+# ---------------------------------------------------------------------------
+
+def _git(*args: str) -> subprocess.CompletedProcess:
+    return subprocess.run(["git", *args], cwd=PROJECT_ROOT,
+                          capture_output=True, text=True, check=False)
+
+
+def test_every_source_module_is_tracked_by_git():
+    probe = _git("ls-files", "--error-unmatch", "depression_speech/__init__.py")
+    if probe.returncode != 0:
+        pytest.skip("not a git checkout, so tracking cannot be checked")
+    tracked = set(_git("ls-files", "depression_speech", "app", "tests").stdout.split())
+    on_disk = {p.relative_to(PROJECT_ROOT).as_posix()
+               for folder in ("depression_speech", "app")
+               for p in (PROJECT_ROOT / folder).glob("*.py")}
+    assert on_disk, "no source modules found"
+    missing = sorted(on_disk - tracked)
+    assert not missing, (
+        "these source files are not in git, so the deploy host will not have "
+        f"them: {missing}")
+
+
+def test_predict_and_tone_import_in_a_fresh_interpreter():
+    code = (
+        "import depression_speech, depression_speech.predict as p, "
+        "depression_speech.tone as t; "
+        "print(depression_speech.__file__)"
+    )
+    # -E -s: ignore PYTHONPATH and the user site-packages, so only the
+    # checkout itself can provide the package.
+    result = subprocess.run([sys.executable, "-E", "-s", "-c", code],
+                            cwd=str(PROJECT_ROOT), capture_output=True,
+                            text=True, check=False)
+    assert result.returncode == 0, result.stderr
+    assert Path(result.stdout.strip()).resolve().is_relative_to(PROJECT_ROOT)
