@@ -1,0 +1,7 @@
+# Development and test dependencies (not needed by the deployed app).
+-r requirements.txt
+pytest==9.1.1
+pytest-cov
+tqdm
+python-pptx
+pypdf

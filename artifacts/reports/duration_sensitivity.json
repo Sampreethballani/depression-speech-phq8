@@ -1,0 +1,84 @@
+{
+  "source_recording_sec": 1221.8,
+  "clips": [
+    {
+      "clip_sec": 10.0,
+      "vad_pause_count": 1.0,
+      "vad_pause_ratio": 0.192,
+      "vad_rate_per_sec": 5.0,
+      "vad_speech_ratio": 0.8083067092651757,
+      "pitch_mean": 287.3683021659809,
+      "rms_mean": 0.000957849182232864
+    },
+    {
+      "clip_sec": 30.0,
+      "vad_pause_count": 8.0,
+      "vad_pause_ratio": 0.9285333333333334,
+      "vad_rate_per_sec": 0.5333333333333333,
+      "vad_speech_ratio": 0.07196162046908315,
+      "pitch_mean": 275.7182409028443,
+      "rms_mean": 0.0019136256782045062
+    },
+    {
+      "clip_sec": 60.0,
+      "vad_pause_count": 10.0,
+      "vad_pause_ratio": 0.9514666666666667,
+      "vad_rate_per_sec": 0.35,
+      "vad_speech_ratio": 0.04878699013596374,
+      "pitch_mean": 224.33668623444603,
+      "rms_mean": 0.0012473689444395767
+    },
+    {
+      "clip_sec": 120.0,
+      "vad_pause_count": 33.0,
+      "vad_pause_ratio": 0.8334666666666667,
+      "vad_rate_per_sec": 1.0083333333333333,
+      "vad_speech_ratio": 0.1666444474070124,
+      "pitch_mean": 203.60991581284873,
+      "rms_mean": 0.002072785819965194
+    },
+    {
+      "clip_sec": 300.0,
+      "vad_pause_count": 111.0,
+      "vad_pause_ratio": 0.7541333333333333,
+      "vad_rate_per_sec": 1.3866666666666667,
+      "vad_speech_ratio": 0.24590688496613514,
+      "pitch_mean": 211.5261531027746,
+      "rms_mean": 0.0028225128678850504
+    },
+    {
+      "clip_sec": 600.0,
+      "vad_pause_count": 264.0,
+      "vad_pause_ratio": 0.7275733333333335,
+      "vad_rate_per_sec": 1.65,
+      "vad_speech_ratio": 0.27244606810485056,
+      "pitch_mean": 198.68722286400708,
+      "rms_mean": 0.0030227531875148617
+    },
+    {
+      "clip_sec": 900.0,
+      "vad_pause_count": 408.0,
+      "vad_pause_ratio": 0.7228266666666667,
+      "vad_rate_per_sec": 1.7166666666666666,
+      "vad_speech_ratio": 0.27718618335674033,
+      "pitch_mean": 198.59357758646934,
+      "rms_mean": 0.0030680793651814108
+    },
+    {
+      "clip_sec": 1221.0,
+      "vad_pause_count": 531.0,
+      "vad_pause_ratio": 0.7360000000000001,
+      "vad_rate_per_sec": 1.6412776412776413,
+      "vad_speech_ratio": 0.2640048222452269,
+      "pitch_mean": 194.41960886039087,
+      "rms_mean": 0.002955795192347545
+    }
+  ],
+  "training_durations_sec": {
+    "n": 57,
+    "min": 163.838625,
+    "p10": 598.3,
+    "median": 840.7,
+    "max": 1781.5
+  }
+}

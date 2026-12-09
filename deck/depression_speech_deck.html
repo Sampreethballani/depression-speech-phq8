@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Depression Severity Prediction from Speech Signals — B.Tech Project Deck</title>
+<style>
+  :root {
+    --navy: #0d2440;
+    --navy-2: #14324f;
+    --teal: #0f766e;
+    --teal-light: #14b8a6;
+    --ink: #12212f;
+    --muted: #5b6b7c;
+    --line: #dbe3ea;
+    --wash: #f2f6f9;
+    --warn: #b45309;
+    --font: "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    font-family: var(--font);
+    background: #0a1622;
+    color: var(--ink);
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ---------- stage / scaling ---------- */
+  .stage-wrap { position: fixed; inset: 0; display: grid; place-items: center; }
+  .stage {
+    width: 1280px; height: 720px;
+    position: relative;
+    transform-origin: center center;
+    background: #fff;
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.55);
+    overflow: hidden;
+  }
+  .slide {
+    position: absolute; inset: 0;
+    padding: 44px 56px 56px;
+    background: #fff;
+    display: none;
+    flex-direction: column;
+  }
+  .slide.active { display: flex; }
+
+  /* ---------- chrome ---------- */
+  .slide-head { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; }
+  .kicker {
+    font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--teal); font-weight: 700;
+  }
+  h1 { font-size: 38px; line-height: 1.1; letter-spacing: -0.02em; color: var(--navy); }
+  h2 { font-size: 26px; line-height: 1.15; letter-spacing: -0.015em; color: var(--navy); }
+  .rule { height: 3px; width: 54px; background: var(--teal); border-radius: 2px; margin: 12px 0 20px; }
+  .slide-num { font-size: 12px; color: var(--muted); font-weight: 600; letter-spacing: 0.1em; }
+  .footer {
+    position: absolute; left: 56px; right: 56px; bottom: 18px;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 10.5px; color: #8695a4; border-top: 1px solid var(--line); padding-top: 8px;
+  }
+  .footer b { color: #6b7a89; font-weight: 600; }
+
+  /* ---------- text ---------- */
+  p { font-size: 14px; line-height: 1.5; color: #33475a; }
+  .lead { font-size: 15.5px; line-height: 1.5; color: #33475a; }
+  ul { list-style: none; }
+  ul li { position: relative; padding-left: 16px; font-size: 13.5px; line-height: 1.45; color: #33475a; margin-bottom: 7px; }
+  ul li::before { content: ""; position: absolute; left: 0; top: 7px; width: 6px; height: 6px; border-radius: 50%; background: var(--teal-light); }
+  strong { color: var(--navy); font-weight: 650; }
+  em { color: var(--muted); font-style: normal; font-weight: 600; }
+  .mono { font-family: "Cascadia Mono", "SFMono-Regular", Consolas, monospace; }
+
+  .cols { display: grid; gap: 26px; }
+  .c-3 { grid-template-columns: repeat(3, 1fr); }
+  .c-2 { grid-template-columns: 1fr 1fr; }
+  .c-2-1 { grid-template-columns: 1.35fr 1fr; }
+
+  .card {
+    background: var(--wash); border: 1px solid var(--line); border-radius: 12px;
+    padding: 15px 17px;
+  }
+  .card h3 { font-size: 13px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--teal); margin-bottom: 8px; }
+  .card p, .card li { font-size: 12.5px; line-height: 1.45; }
+  .card ul li { font-size: 12.5px; margin-bottom: 5px; }
+
+  .callout {
+    border-left: 4px solid var(--teal); background: #eef6f5;
+    padding: 11px 15px; border-radius: 0 8px 8px 0; font-size: 12.5px; color: #24404b;
+  }
+  .callout.warn { border-left-color: var(--warn); background: #fdf4e8; color: #5a3b12; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+  th { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 700; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  tr.sel td { background: #e9f4f2; font-weight: 650; color: var(--navy); }
+  tr.base td { color: #7b8898; font-style: italic; }
+  caption { caption-side: top; text-align: left; font-size: 11px; color: var(--muted); padding-bottom: 6px; font-weight: 600; }
+
+  /* ---------- title slide ---------- */
+  .title-slide { background: linear-gradient(150deg, #0d2440 0%, #123a54 58%, #0f5c58 100%); color: #fff; }
+  .title-slide h1 { color: #fff; font-size: 46px; max-width: 960px; }
+  .title-slide .sub { font-size: 17px; color: #c7dbe6; margin-top: 14px; max-width: 780px; line-height: 1.45; }
+  .title-slide .kicker { color: #6ee7da; }
+  .team-grid { display: grid; grid-template-columns: repeat(4, auto); gap: 10px 34px; margin-top: 30px; font-size: 12.5px; color: #cfe0ea; }
+  .team-grid b { display: block; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: #7fa3b8; margin-bottom: 3px; font-weight: 700; }
+  .title-slide .disclaimer {
+    margin-top: auto; font-size: 11.5px; color: #9fc0d2;
+    border-top: 1px solid rgba(255, 255, 255, 0.16); padding-top: 12px;
+  }
+  .title-mark {
+    position: absolute; right: -90px; top: -90px; width: 420px; height: 420px;
+    border-radius: 50%; border: 1px solid rgba(110, 231, 218, 0.22);
+    box-shadow: 0 0 0 60px rgba(110, 231, 218, 0.05), 0 0 0 120px rgba(110, 231, 218, 0.03);
+  }
+
+  /* ---------- outline ---------- */
+  .outline { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 40px; margin-top: 6px; }
+  .outline div { display: flex; gap: 14px; align-items: baseline; padding: 9px 0; border-bottom: 1px dashed var(--line); }
+  .outline span.i { font-size: 11px; font-weight: 700; color: var(--teal); width: 20px; }
+  .outline span.t { font-size: 14.5px; color: var(--navy); font-weight: 550; }
+
+  /* ---------- dataset facts ---------- */
+  .facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 4px 0 18px; }
+  .fact { background: var(--wash); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+  .fact b { display: block; font-size: 24px; color: var(--navy); letter-spacing: -0.02em; line-height: 1.1; }
+  .fact span { font-size: 11px; color: var(--muted); line-height: 1.3; display: block; margin-top: 4px; }
+
+  /* ---------- methodology ---------- */
+  .flow { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin: 4px 0 16px; }
+  .step {
+    background: #fff; border: 1px solid var(--line); border-top: 3px solid var(--teal);
+    border-radius: 8px; padding: 9px 8px; position: relative;
+  }
+  .step b { display: block; font-size: 11px; color: var(--teal); letter-spacing: 0.08em; }
+  .step strong { display: block; font-size: 11.5px; color: var(--navy); line-height: 1.25; margin: 3px 0 4px; }
+  .step p { font-size: 10.5px; line-height: 1.3; color: #4d5f70; }
+  .step:not(:last-child)::after {
+    content: "›"; position: absolute; right: -7px; top: 50%; transform: translateY(-50%);
+    color: var(--teal-light); font-size: 16px; font-weight: 700; z-index: 2;
+  }
+  .mech { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 18px; }
+  .mech div { border: 1px dashed #b9cfc8; background: #f4faf8; border-radius: 9px; padding: 10px 12px; }
+  .mech b { font-size: 11.5px; color: #0b5f57; display: block; margin-bottom: 3px; }
+  .mech p { font-size: 11px; line-height: 1.35; }
+
+  /* ---------- results ---------- */
+  .results-grid { display: grid; grid-template-columns: 1.08fr 1fr; gap: 22px; }
+  .demo { margin-top: 12px; display: flex; gap: 14px; align-items: baseline; background: var(--navy); color: #fff; border-radius: 10px; padding: 11px 16px; }
+  .demo b { font-size: 22px; letter-spacing: -0.02em; }
+  .demo span { font-size: 11.5px; color: #b7cfdd; }
+  .gloss { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 18px; margin-top: 8px; }
+  .gloss div { font-size: 10.5px; line-height: 1.35; color: #43566a; }
+  .gloss b { color: var(--navy); font-size: 10.5px; }
+
+  /* ---------- conclusion ---------- */
+  .concl { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .concl .card { padding: 13px 15px; }
+  .takeaway {
+    margin-top: 16px; background: linear-gradient(120deg, #0d2440, #0f5c58); color: #fff;
+    border-radius: 10px; padding: 13px 18px; font-size: 13px; line-height: 1.45;
+  }
+  .takeaway b { color: #6ee7da; }
+
+  /* ---------- references ---------- */
+  ol.refs { padding-left: 20px; }
+  ol.refs li { font-size: 12.5px; line-height: 1.45; color: #33475a; margin-bottom: 9px; }
+
+  /* ---------- notes + hUD ---------- */
+  .notes {
+    position: absolute; left: 0; right: 0; bottom: 0; max-height: 46%;
+    background: rgba(8, 22, 34, 0.96); color: #d7e6ef; padding: 16px 24px;
+    font-size: 12.5px; line-height: 1.45; display: none; z-index: 6; overflow: auto;
+  }
+  .notes.show { display: block; }
+  .notes b { color: #6ee7da; display: block; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 5px; }
+  .hud {
+    position: fixed; right: 18px; bottom: 14px; z-index: 20;
+    display: flex; gap: 8px; align-items: center;
+    font-size: 11px; color: #9ab3c4;
+    background: rgba(10, 22, 34, 0.72); border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 6px 12px; border-radius: 999px; font-family: var(--font);
+  }
+  .hud button {
+    background: none; border: 0; color: #cfe4f0; font: inherit; cursor: pointer; padding: 2px 6px;
+    border-radius: 6px;
+  }
+  .hud button:hover { background: rgba(255, 255, 255, 0.12); }
+  .progress { position: fixed; top: 0; left: 0; height: 3px; background: var(--teal-light); z-index: 30; transition: width 0.2s ease; }
+
+  /* ---------- print: one slide per landscape page ---------- */
+  @page { size: 1280px 720px; margin: 0; }
+  @media print {
+    body { background: #fff; overflow: visible; }
+    .stage-wrap { position: static; display: block; }
+    .stage { width: 1280px; height: auto; box-shadow: none; transform: none !important; }
+    .slide { display: flex !important; position: relative; height: 720px; page-break-after: always; break-after: page; }
+    .notes, .hud, .progress { display: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<div class="stage-wrap">
+  <div class="stage" id="stage">
+
+    <!-- ============ 1 · TITLE ============ -->
+    <section class="slide title-slide active" data-notes="Open by stating the scope: this is a research/education prototype, not a clinical device. Name the team, the guide and the department, then say the one sentence everyone should remember — the system estimates a questionnaire score from voice acoustics, it never diagnoses.">
+      <div class="title-mark"></div>
+      <div class="kicker">B.Tech End-Semester Major Project</div>
+      <h1 style="margin-top:14px;">Depression Severity Prediction<br />from Speech Signals</h1>
+      <p class="sub">Estimating a PHQ-8 depression-severity score (0–24) from a single speech recording
+        using 209 inspectable acoustic features and participant-grouped machine-learning evaluation.</p>
+
+      <div class="team-grid">
+        <div><b>Team</b>Sampreeth B · BL.SC.U4CSE24104</div>
+        <div><b>&nbsp;</b>Charan B · BL.SC.U4CSE24105</div>
+        <div><b>&nbsp;</b>Surya Suhaas D · BL.SC.U4CSE24111</div>
+        <div><b>Guide</b>Bharath K.P</div>
+        <div><b>Department</b>CSE B</div>
+        <div><b>Institution</b>Amrita Vishwa Vidyapeetham</div>
+        <div><b>Tools</b>Python · librosa · scikit-learn</div>
+        <div><b>Delivery</b>CLI · Streamlit · Render web service</div>
+      </div>
+
+      <div class="disclaimer">
+        <strong style="color:#6ee7da;">Research / education prototype — estimates, not diagnoses.</strong>
+        Not a medical device. Never use this output as the basis for a clinical decision.
+      </div>
+    </section>
+
+    <!-- ============ 2 · OUTLINE ============ -->
+    <section class="slide" data-notes="Keep this to fifteen seconds. Say the talk moves why → what others did → what we did → what we found → what it means, and that methodology and results carry the weight.">
+      <div class="slide-head"><div><div class="kicker">Outline</div><h2>What this presentation covers</h2></div><div class="slide-num">02 / 11</div></div>
+      <div class="rule"></div>
+      <div class="outline">
+        <div><span class="i">01</span><span class="t">Abstract</span></div>
+        <div><span class="i">06</span><span class="t">Methodology — block diagram</span></div>
+        <div><span class="i">02</span><span class="t">Introduction</span></div>
+        <div><span class="i">07</span><span class="t">Results and discussion</span></div>
+        <div><span class="i">03</span><span class="t">Literature review</span></div>
+        <div><span class="i">08</span><span class="t">Conclusion</span></div>
+        <div><span class="i">04</span><span class="t">Objectives</span></div>
+        <div><span class="i">09</span><span class="t">References</span></div>
+        <div><span class="i">05</span><span class="t">Dataset description</span></div>
+        <div><span class="i">—</span><span class="t" style="color:#7b8898;">Questions</span></div>
+      </div>
+      <div class="callout" style="margin-top:auto;">
+        Core of the talk: <strong>Methodology</strong> (how the pipeline works) and
+        <strong>Results</strong> (what the numbers actually support).
+      </div>
+      <div class="footer"><span>Depression Severity Prediction from Speech Signals</span><b>Research prototype — not a medical device</b></div>
+    </section>
+
+    <!-- ============ 3 · ABSTRACT ============ -->
+    <section class="slide" data-notes="Two honesty points to land here: participant-grouped cross-validation, and reporting the real 57-session sample instead of implying a larger corpus. Say plainly that the holdout is small and the numbers are read against the baseline.">
+      <div class="slide-head"><div><div class="kicker">Abstract</div><h2>Problem, approach, result</h2></div><div class="slide-num">03 / 11</div></div>
+      <div class="rule"></div>
+      <div class="cols c-3">
+        <div class="card">
+          <h3>Problem</h3>
+          <p>Depression is widespread and under-detected. Clinical screeners such as the PHQ-8 are
+            reliable but need a questionnaire. Speech is cheap to record, and prior work reports
+            measurable acoustic correlates — pitch, pauses, voice quality, spectral shape.</p>
+        </div>
+        <div class="card">
+          <h3>Approach</h3>
+          <p>Raw recording → audio validation → <strong>209 named acoustic features</strong> →
+            model comparison under <strong>participant-grouped nested CV</strong> → one held-out
+            evaluation → three delivery surfaces sharing the same code and model.</p>
+        </div>
+        <div class="card">
+          <h3>Result (honest)</h3>
+          <p>On 51 training sessions the selected ElasticNet reached <strong>CV MAE 3.60</strong>
+            against a <strong>4.40</strong> mean baseline, better in <strong>5 / 5 folds</strong>.
+            On the 6-session held-out set it scored <strong>6.61 vs 6.46</strong> for the baseline —
+            too small a holdout to confirm generalisation.</p>
+        </div>
+      </div>
+      <div class="cols c-2" style="margin-top:20px;">
+        <div class="callout">
+          <strong>Contribution.</strong> A reproducible pipeline with inspectable features, disciplined
+          evaluation (grouped folds, held-out test, mandatory baseline) and an honest statement of limits.
+        </div>
+        <div class="callout warn">
+          <strong>Scope.</strong> 57 labelled DAIC-WOZ sessions, one population, English clinical
+          interviews. The output is an estimate, never a diagnosis.
+        </div>
+      </div>
+      <div class="footer"><span>Depression Severity Prediction from Speech Signals</span><b>Research prototype — not a medical device</b></div>
+    </section>
+
+    <!-- ============ 4 · INTRODUCTION ============ -->
+    <section class="slide" data-notes="Anchor the audience on 'estimate, not diagnosis' before any results slide. Explain the two framings — regression on 0–24, and screening at the ≥10 cut-off — because both appear in the results.">
+      <div class="slide-head"><div><div class="kicker">Introduction</div><h2>Why speech, and what exactly is predicted</h2></div><div class="slide-num">04 / 11</div></div>
+      <div class="rule"></div>
+      <div class="cols c-2-1">
+        <div>
+          <h3 style="font-size:14px;color:#0f766e;margin-bottom:8px;">Why speech?</h3>
+          <ul>
+            <li>Non-invasive, cheap to record, and rich in paralinguistic information.</li>
+            <li>Research repeatedly reports acoustic correlates of depression: flatter pitch, more and longer pauses, slower speech, voice-quality change, altered spectral energy.</li>
+            <li>If robust, a short recording could act as a <strong>screening aid</strong> — never a replacement for a clinician.</li>
+          </ul>
+          <h3 style="font-size:14px;color:#0f766e;margin:14px 0 8px;">What we predict</h3>
+          <ul>
+            <li><strong>PHQ-8 total score, 0–24</strong> (8 items × 0–3). Higher = greater symptom burden.</li>
+            <li>Two framings: <strong>regression</strong> (the score) and <strong>screening</strong> (PHQ-8 ≥ 10).</li>
+          </ul>
+        </div>
+        <div class="card" style="align-self:start;">
+          <h3>Non-diagnostic stance</h3>
+          <p style="margin-bottom:8px;">Voice reflects many confounds, and a questionnaire score is not a
+            clinical assessment:</p>
+          <ul>
+            <li>age, sex, language</li>
+            <li>fatigue and health that day</li>
+            <li>microphone, distance, room acoustics</li>
+            <li>who else is speaking in the recording</li>
+          </ul>
+          <p style="margin-top:8px;color:#7b8898;">The model is a feasibility probe. Its value is the
+            pipeline and honest evaluation, not any single number.</p>
+        </div>
+      </div>
+      <div class="footer"><span>Depression Severity Prediction from Speech Signals</span><b>Research prototype — not a medical device</b></div>
+    </section>
+
+    <!-- ============ 5 · LITERATURE ============ -->
+    <section class="slide" data-notes="Make clear the literature motivates the feature set and the benchmark, while our contribution is evaluation discipline. Say that official participant-separated splits matter because random splits leak the same person.">
+      <div class="slide-head"><div><div class="kicker">Literature review</div><h2>What is established, and where this work sits</h2></div><div class="slide-num">05 / 11</div></div>
+      <div class="rule"></div>
+      <div class="cols c-2">
+        <div class="card">
+          <h3>Acoustic correlates of depression</h3>
+          <ul>
+            <li>Reduced pitch variation and narrower range</li>
+            <li>Slower speech, more and longer pauses</li>
+            <li>Altered voice quality (breathiness, jitter/shimmer patterns)</li>
+            <li>Changed spectral shape and energy distribution</li>
+          </ul>
+          <p style="margin-top:6px;color:#7b8898;font-size:11.5px;">Group-level tendencies in studies, not guarantees for an individual.</p>
+        </div>
+        <div class="card">
+          <h3>Benchmark: DAIC-WOZ / AVEC</h3>
+          <ul>
+            <li>Shared corpus of clinical-style interviews with PHQ-8/PHQ-9 labels and official splits.</li>
+            <li>Multiple rows per participant are possible, so a random split leaks the same person into train and test.</li>
+            <li>Official train/dev/test partitions make results comparable across groups.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Typical modelling approaches</h3>
+          <ul>
+            <li>Handcrafted acoustic features + classical regressors/classifiers (ridge, SVM, random forest, boosting).</li>
+            <li>Learned representations from spectrograms and transformers.</li>
+            <li>Multimodal systems (audio + text + visual) with larger data.</li>
+            <li>Performance is modest and strongly dataset-dependent.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Where this project fits</h3>
+          <ul>
+            <li>Handcrafted-feature regression on DAIC-WOZ.</li>
+            <li>Emphasis on <strong>evaluation discipline</strong>: grouped folds, a real held-out set, a mandatory mean baseline.</li>
+            <li>Regression <em>and</em> screening metrics reported together.</li>
+            <li>No emotion claim — tone is described acoustically only.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer"><span>Depression Severity Prediction from Speech Signals</span><b>Research prototype — not a medical device</b></div>
+    </section>
+
+    <!-- ============ 6 · OBJECTIVES ============ -->
+    <section class="slide" data-notes="Objectives 3 to 6 are the evaluation-discipline core — say that explicitly. Objective 6 (no emotion claim) is a deliberate scope decision, not an omission.">
+      <div class="slide-head"><div><div class="kicker">Objectives</div><h2>What the project set out to do</h2></div><div class="slide-num">06 / 11</div></div>
+      <div class="rule"></div>
+      <div class="cols c-2-1">
+        <ol style="padding-left:22px;font-size:13px;line-height:1.5;color:#33475a;">
+          <li style="margin-bottom:7px;">Build a reproducible <strong>speech → PHQ-8</strong> pipeline from raw WAV to severity estimate.</li>
+          <li style="margin-bottom:7px;">Extract an <strong>inspectable, fixed 209-feature set</strong> — not a black-box embedding.</li>
+          <li style="margin-bottom:7px;">Compare models fairly under <strong>one participant-grouped CV</strong>.</li>
+          <li style="margin-bottom:7px;">Select by CV, then evaluate <strong>once on a held-out partition</strong>.</li>
+          <li style="margin-bottom:7px;">Always compare against the <strong>mean-prediction baseline</strong>.</li>
+          <li style="margin-bottom:7px;">Report both <strong>regression</strong> (MAE, RMSE, R², r) and <strong>screening</strong> (accuracy, balanced accuracy, F1, ROC-AUC) metrics.</li>
+          <li style="margin-bottom:7px;">Deliver <strong>three consistent surfaces</strong> — CLI, Streamlit, serverless web app — from the same model and feature code.</li>
+          <li style="margin-bottom:7px;">Add a <strong>descriptive vocal-tone layer</strong> that characterises acoustics without claiming emotion.</li>
+          <li>Document dataset size, metrics and limitations honestly enough to defend in a viva.</li>
+        </ol>
+        <div class="card" style="align-self:start;border-color:#e7c9a3;background:#fdf7ee;">
+          <h3 style="color:#b45309;">We explicitly do NOT claim</h3>
+          <ul>
+            <li>That the model diagnoses depression.</li>
+            <li>That emotion or inner state can be read from these features.</li>
+            <li>That results on 57 sessions generalise to a clinical population.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer"><span>Depression Severity Prediction from Speech Signals</span><b>Research prototype — not a medical device</b></div>
+    </section>
+
+    <!-- ============ 7 · DATASET ============ -->
+    <section class="slide" data-notes="Be precise about size: 57 labelled sessions, 51 train, 6 held-out. Explain why grouping by participant is mandatory — a random split would put the same person on both sides and inflate the result.">
+      <div class="slide-head"><div><div class="kicker">Dataset description</div><h2>DAIC-WOZ: what we used and how it is split</h2></div><div class="slide-num">07 / 11</div></div>
+      <div class="rule"></div>
+      <div class="facts">
+        <div class="fact"><b>57</b><span>labelled interview sessions used (all distinct participants)</span></div>
+        <div class="fact"><b>51 / 6</b><span>train sessions / held-out dev sessions (official partitions)</span></div>
+        <div class="fact"><b>8.04</b><span>mean PHQ-8 (sd 5.78, range 0–23)</span></div>
+        <div class="fact"><b>22</b><span>sessions at or above the screening threshold (≥ 10)</span></div>
+      </div>
+      <div class="cols c-2-1">
+        <div>
+          <h3 style="font-size:14px;color:#0f766e;margin-bottom:8px;">What a session provides</h3>
+          <ul>
+            <li>One interview audio recording (16 kHz), containing <strong>both speakers</strong>.</li>
+            <li>A PHQ-8 total score used as the regression target.</li>
+            <li>An official split label: train, dev or test.</li>
+          </ul>
+          <h3 style="font-size:14px;color:#0f766e;margin:14px 0 8px;">Data handling</h3>
+          <ul>
+            <li>One feature row per labelled session, aligned to that session's own score.</li>
+            <li>Label columns are excluded from the feature matrix; the leak check passes.</li>
+            <li>Feature cache is fingerprinted to the exact extractor + config, so reruns reproduce.</li>
+            <li>Corpus access requires the DAIC-WOZ data-use agreement; audio is not shipped.</li>
+          </ul>
+        </div>
+        <div class="card" style="align-self:start;">
+          <h3>Why participant-grouped splits</h3>
+          <p style="margin-bottom:8px;">A session may appear more than once across timepoints or
+            modalities. A random split would let the same person sit in training and validation.</p>
+          <p style="margin-bottom:8px;">We use <strong>GroupKFold by participant</strong> plus the
+            official partitions, and the split report is checked for overlap and duplicate
+            participants.</p>
+          <p style="color:#7b8898;">Leakage check: <span class="mono" style="font-size:11px;">participant_overlap = {}</span></p>
+        </div>
+      </div>
+      <div class="footer"><span>Depression Severity Prediction from Speech Signals</span><b>Research prototype — not a medical device</b></div>
+    </section>
+
+    <!-- ============ 8 · METHODOLOGY ============ -->
+    <section class="slide" data-notes="This is the heart of the talk. Walk the seven blocks left to right, then stop on the three honesty mechanisms underneath: grouped folds, one held-out evaluation, and the mean baseline. The final block is serving plus a descriptive tone layer that never infers emotion.">
+      <div class="slide-head"><div><div class="kicker">Methodology</div><h2>Proposed pipeline — block diagram</h2></div><div class="slide-num">08 / 11</div></div>
+      <div class="rule" style="margin-bottom:14px;"></div>
+
+      <div class="flow">
+        <div class="step">
+          <b>01</b><strong>Audio validation</strong>
+          <p>Decode, mono, 16 kHz, trim silence; reject unreadable, silent or &lt; 10 s clips.</p>
+        </div>
+        <div class="step">
+          <b>02</b><strong>Feature extraction</strong>
+          <p>209 named features: MFCCs + deltas, spectral shape, energy, ZCR, pitch, voice activity.</p>
+        </div>
+        <div class="step">
+          <b>03</b><strong>Integrity checks</strong>
+          <p>Label ↔ audio alignment, no label leakage, one row per session, fingerprinted cache.</p>
+        </div>
+        <div class="step">
+          <b>04</b><strong>Grouped splitting</strong>
+          <p>Official train / dev partitions; GroupKFold by participant, overlap checked.</p>
+        </div>
+        <div class="step">
+          <b>05</b><strong>Model selection</strong>
+          <p>Six candidates, one protocol; pick lowest nested grouped-CV MAE.</p>
+        </div>
+        <div class="step">
+          <b>06</b><strong>Held-out evaluation</strong>
+          <p>One pass on unseen sessions: regression + screening vs mean baseline.</p>
+        </div>
+        <div class="step">
+          <b>07</b><strong>Serving</strong>
+          <p>CLI, Streamlit, serverless app + descriptive-only vocal-tone block.</p>
+        </div>
+      </div>
+
+      <div class="cols c-2" style="gap:20px;">
+        <div>
+          <h3 style="font-size:12.5px;color:#0f766e;letter-spacing:.04em;text-transform:uppercase;margin-bottom:6px;">Models compared under the same protocol</h3>
+          <p style="font-size:11.5px;">Mean-prediction baseline · Ridge · ElasticNet · Random Forest · two
+            feature-selected regularised linear variants. Imputation and scaling sit <strong>inside</strong>
+            each sklearn pipeline, so preprocessing is fit on training folds only. Hyperparameters are tuned
+            with <span class="mono">GridSearchCV</span> over <span class="mono">GroupKFold</span> folds.</p>
+        </div>
+        <div>
+          <h3 style="font-size:12.5px;color:#0f766e;letter-spacing:.04em;text-transform:uppercase;margin-bottom:6px;">Feature families (209 total)</h3>
+          <p style="font-size:11.5px;">20 MFCCs × 6 stats = 120 · 20 MFCC-deltas × 2 stats = 40 ·
+            RMS 6 · ZCR 6 · centroid 6 · bandwidth 6 · rolloff 6 · flatness 6 · pitch + voiced ratio 7 ·
+            voice activity 6. Every feature has a name, a unit and a meaning.</p>
+        </div>
+      </div>
+
+      <div class="mech">
+        <div><b>Grouped folds</b><p>No participant appears in both training and validation in any fold.</p></div>
+        <div><b>One held-out evaluation</b><p>The dev sessions are touched once, after selection — never during tuning.</p></div>
+        <div><b>Mandatory baseline</b><p>Every number is shown beside the mean predictor; a model that cannot beat it is not useful.</p></div>
+      </div>
+      <div class="footer"><span>Depression Severity Prediction from Speech Signals</span><b>Research prototype — not a medical device</b></div>
+    </section>
+
+    <!-- ============ 9 · RESULTS ============ -->
+    <section class="slide" data-notes="Lead with the CV result, then immediately qualify it with the 6-session holdout. Do not hide the negative R² or the 0.000 F1 — explain that a 6-session holdout cannot confirm generalisation, and that CV over 51 sessions is the stronger evidence. Finish with the demo prediction shown with its ±6.61 error bar.">
+      <div class="slide-head"><div><div class="kicker">Results and discussion</div><h2>What the model actually achieved</h2></div><div class="slide-num">09 / 11</div></div>
+      <div class="rule" style="margin-bottom:12px;"></div>
+
+      <div class="results-grid">
+        <div>
+          <table>
+            <caption>Model selection — 5-fold participant-grouped nested CV, 51 sessions (MAE)</caption>
+            <thead><tr><th>Model</th><th class="num">CV MAE</th><th class="num">Refit</th></tr></thead>
+            <tbody>
+              <tr class="sel"><td>ElasticNet — selected</td><td class="num">3.597</td><td class="num">3.512</td></tr>
+              <tr><td>Ridge</td><td class="num">3.704</td><td class="num">3.700</td></tr>
+              <tr><td>ElasticNet + feature selection</td><td class="num">3.802</td><td class="num">3.721</td></tr>
+              <tr><td>Random Forest</td><td class="num">3.867</td><td class="num">3.792</td></tr>
+              <tr><td>Ridge + feature selection</td><td class="num">3.912</td><td class="num">3.757</td></tr>
+              <tr class="base"><td>Mean baseline</td><td class="num">4.399</td><td class="num">4.399</td></tr>
+            </tbody>
+          </table>
+          <div class="demo">
+            <div><b>PHQ-8 ≈ 10.94</b><br /><span>Moderate band (10–14) · real session clip</span></div>
+            <div style="margin-left:auto;text-align:right;"><b>± 6.61</b><br /><span>typical held-out error (MAE)</span></div>
+          </div>
+        </div>
+
+        <div>
+          <table>
+            <caption>Held-out evaluation — 6 dev sessions never seen in training</caption>
+            <thead><tr><th>Metric</th><th class="num">ElasticNet</th><th class="num">Baseline</th></tr></thead>
+            <tbody>
+              <tr><td>MAE ↓</td><td class="num">6.611</td><td class="num">6.464</td></tr>
+              <tr><td>RMSE ↓</td><td class="num">8.978</td><td class="num">8.288</td></tr>
+              <tr><td>R² ↑</td><td class="num">−0.543</td><td class="num">−0.315</td></tr>
+              <tr><td>Pearson r</td><td class="num">−0.527</td><td class="num">0.000</td></tr>
+              <tr><td>Screening accuracy @10</td><td class="num">0.500</td><td class="num">—</td></tr>
+              <tr><td>Balanced accuracy</td><td class="num">0.500</td><td class="num">—</td></tr>
+              <tr><td>F1 / ROC-AUC</td><td class="num">0.000 / n.a.</td><td class="num">—</td></tr>
+            </tbody>
+          </table>
+          <div class="callout warn" style="margin-top:10px;font-size:10.8px;padding:8px 12px;">
+            <strong>Read honestly:</strong> CV beats the mean in 5/5 folds, but the 6-session holdout is
+            too small to confirm it and slightly favoured the baseline. Both are reported.
+          </div>
+        </div>
+      </div>
+
+      <div class="cols c-2" style="margin-top:12px;gap:20px;">
+        <div>
+          <table>
+            <caption>Second experiment — nested CV search, same 57 sessions</caption>
+            <thead><tr><th>Model</th><th class="num">MAE ± sd</th><th class="num">ΔMAE</th><th class="num">AUC ≥10</th></tr></thead>
+            <tbody>
+              <tr class="sel"><td>ElasticNet + top-25</td><td class="num">4.004 ± 0.844</td><td class="num">−0.672</td><td class="num">0.753</td></tr>
+              <tr><td>Ridge + top-25</td><td class="num">4.051 ± 0.932</td><td class="num">−0.625</td><td class="num">0.760</td></tr>
+              <tr><td>ElasticNet</td><td class="num">4.295 ± 0.686</td><td class="num">−0.380</td><td class="num">0.679</td></tr>
+              <tr class="base"><td>Mean baseline</td><td class="num">4.676 ± 0.546</td><td class="num">0.000</td><td class="num">0.465</td></tr>
+            </tbody>
+          </table>
+          <p style="font-size:10.5px;color:#7b8898;margin-top:6px;">Wilcoxon signed-rank p = 0.062 — with five folds this is not significant at 0.05.</p>
+        </div>
+        <div>
+          <h3 style="font-size:11px;color:#0f766e;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px;">Metrics used</h3>
+          <div class="gloss">
+            <div><b>MAE</b> — mean absolute error in PHQ-8 points; lower is better.</div>
+            <div><b>RMSE</b> — penalises large misses more than MAE.</div>
+            <div><b>R²</b> — variance explained; negative = worse than the mean.</div>
+            <div><b>Pearson r</b> — linear correlation of predicted vs true.</div>
+            <div><b>Accuracy</b> — share correct at PHQ-8 ≥ 10.</div>
+            <div><b>Balanced acc.</b> — mean of sensitivity and specificity; 0.5 = chance.</div>
+            <div><b>F1</b> — precision/recall balance at the cut-off.</div>
+            <div><b>ROC-AUC</b> — ranking quality across thresholds; 0.5 = chance.</div>
+          </div>
+        </div>
+      </div>
+      <div class="footer"><span>Depression Severity Prediction from Speech Signals</span><b>Research prototype — not a medical device</b></div>
+    </section>
+
+    <!-- ============ 10 · CONCLUSION ============ -->
+    <section class="slide" data-notes="Close on the honest result, not the best-looking number. Say what was deliberately avoided: no diagnosis claim, no emotion inference, no inflated sample size. Future work: more labelled audio, confound control, multimodal input, external validation.">
+      <div class="slide-head"><div><div class="kicker">Conclusion</div><h2>What was built, found and deliberately avoided</h2></div><div class="slide-num">10 / 11</div></div>
+      <div class="rule"></div>
+      <div class="concl">
+        <div class="card">
+          <h3>What we delivered</h3>
+          <ul>
+            <li>Raw WAV → 209 named acoustic features → grouped CV → held-out evaluation.</li>
+            <li>Three consistent surfaces: CLI, Streamlit app, serverless web app.</li>
+            <li>Descriptive vocal-tone block, explicitly not an emotion detector.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>What we found</h3>
+          <ul>
+            <li>Speech features carry a <strong>modest but real</strong> signal: CV MAE 3.60 vs 4.40, better in all 5 folds.</li>
+            <li>The 6-session holdout (6.61 vs 6.46) is too small to confirm generalisation.</li>
+            <li>Regularised linear models suit this small, feature-rich, noisy dataset.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>What we avoided</h3>
+          <ul>
+            <li>No diagnosis claim and no clinical framing.</li>
+            <li>No emotion inference — no validated model existed to stand behind.</li>
+            <li>No pretending the labelled set was larger than 57 sessions.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Future work</h3>
+          <ul>
+            <li>Larger labelled audio and speaker-separated tracks.</li>
+            <li>Confound control: age, sex, language, device.</li>
+            <li>Multimodal input (audio + transcript) and external validation.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="takeaway">
+        <b>Takeaway.</b> This is a feasibility prototype with disciplined evaluation — not a clinical
+        instrument. Its value is the reproducible pipeline, the baseline-anchored reporting, and a clear
+        statement of exactly where the results stand.
+      </div>
+      <div class="footer"><span>Depression Severity Prediction from Speech Signals</span><b>Research prototype — not a medical device</b></div>
+    </section>
+
+    <!-- ============ 11 · REFERENCES ============ -->
+    <section class="slide" data-notes="Point to DAIC-WOZ as the shared benchmark, PHQ-8 for the target and threshold convention, and the feature literature for motivation. Check the exact author/year details against your college reference format before submission.">
+      <div class="slide-head"><div><div class="kicker">References</div><h2>Sources for the corpus, target and features</h2></div><div class="slide-num">11 / 11</div></div>
+      <div class="rule"></div>
+      <ol class="refs">
+        <li>Gratch, J., et al. <em>The Distress Analysis Interview Corpus of human and computer interviews (DAIC-WOZ).</em> LREC; AVEC 2017 Depression Challenge corpus and official train/dev/test partitions. Data use governed by the USC ICT data-use agreement.</li>
+        <li>Kroenke, K., Spitzer, R. L., &amp; Williams, J. B. W. <em>The PHQ-8: validity of a brief depression severity measure.</em> Journal of General Internal Medicine, 2001. Scoring 0–24; ≥ 10 commonly used as a screening threshold.</li>
+        <li>Kroenke, K., Spitzer, R. L., &amp; Williams, J. B. W. <em>The PHQ-9: validity of a brief depression severity measure.</em> Journal of General Internal Medicine, 2001 — cited for threshold context.</li>
+        <li>Cummins, N., et al. <em>A review of depression and suicide risk assessment using speech analysis.</em> Speech Communication, 2015 — reduced pitch variability, altered pause and articulation patterns, voice-quality change.</li>
+        <li>Davis, S., &amp; Mermelstein, P. <em>Comparison of parametric representations for monosyllabic word recognition (MFCCs).</em> IEEE Transactions on Acoustics, Speech, and Signal Processing, 1980.</li>
+        <li>Eyben, F., et al. <em>The Geneva Minimalistic Acoustic Parameter Set (eGeMAPS) for voice research and affective computing.</em> IEEE Transactions on Affective Computing, 2016 — feature-family motivation (energy, spectral shape, pitch, timing).</li>
+        <li>Pedregosa, F., et al. <em>Scikit-learn: machine learning in Python.</em> JMLR, 2011 — GroupKFold, cross-validation and regression metrics used here.</li>
+        <li>McFee, B., et al. <em>librosa: audio and music signal analysis in Python.</em> SciPy, 2015 — feature extraction and resampling.</li>
+      </ol>
+      <div class="callout" style="margin-top:auto;">
+        Verify authors, years and page numbers against your department's citation format before
+        submission; the corpus must also be cited with its data-use agreement.
+      </div>
+      <div class="footer"><span>Depression Severity Prediction from Speech Signals</span><b>Research prototype — not a medical device</b></div>
+    </section>
+
+  </div>
+</div>
+
+<!-- speaker notes overlay -->
+<div class="notes" id="notes"><b>Speaker notes</b><span id="notesText"></span></div>
+
+<div class="hud">
+  <button id="prev" title="Previous (←)">‹</button>
+  <span id="counter">1 / 11</span>
+  <button id="next" title="Next (→)">›</button>
+  <button id="notesBtn" title="Toggle speaker notes (N)">notes</button>
+  <button id="printBtn" title="Print / save as PDF (P)">pdf</button>
+</div>
+
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const stage = document.getElementById('stage');
+  const notes = document.getElementById('notes');
+  const notesText = document.getElementById('notesText');
+  const counter = document.getElementById('counter');
+  const progress = document.getElementById('progress');
+  let i = 0;
+
+  function fit() {
+    const s = Math.min(window.innerWidth / 1280, window.innerHeight / 720) * 0.96;
+    stage.style.transform = 'scale(' + s + ')';
+  }
+
+  function show(n) {
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach((s, k) => s.classList.toggle('active', k === i));
+    counter.textContent = (i + 1) + ' / ' + slides.length;
+    progress.style.width = ((i + 1) / slides.length * 100) + '%';
+    notesText.textContent = slides[i].dataset.notes || '—';
+  }
+
+  document.getElementById('next').onclick = () => show(i + 1);
+  document.getElementById('prev').onclick = () => show(i - 1);
+  document.getElementById('notesBtn').onclick = () => notes.classList.toggle('show');
+  document.getElementById('printBtn').onclick = () => window.print();
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); show(i + 1); }
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); show(i - 1); }
+    if (e.key === 'Home') show(0);
+    if (e.key === 'End') show(slides.length - 1);
+    if (e.key === 'n' || e.key === 'N') notes.classList.toggle('show');
+    if (e.key === 'p' || e.key === 'P') window.print();
+  });
+
+  let sx = null;
+  window.addEventListener('touchstart', (e) => { sx = e.touches[0].clientX; }, { passive: true });
+  window.addEventListener('touchend', (e) => {
+    if (sx === null) return;
+    const dx = e.changedTouches[0].clientX - sx;
+    if (Math.abs(dx) > 50) show(i + (dx < 0 ? 1 : -1));
+    sx = null;
+  }, { passive: true });
+
+  window.addEventListener('resize', fit);
+  fit();
+  show(0);
+</script>
+</body>
+</html>

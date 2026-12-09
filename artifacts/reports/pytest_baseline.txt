@@ -1,0 +1,228 @@
+EEE.EEEE.EEEEEEE.EEEEE.........F......F...EE.                            [100%]
+=================================== ERRORS ====================================
+____________________ ERROR at setup of test_load_valid_wav ____________________
+file C:\Users\MyPc\.config\freebuff-desktop\local-projects\a25a264b-afc6-40dc-976c-874dac4ea154\tests\test_audio.py, line 15
+  def test_load_valid_wav(wav_path):
+E       fixture 'wav_path' not found
+>       available fixtures: anyio_backend, anyio_backend_name, anyio_backend_options, cache, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, cfg, doctest_namespace, free_tcp_port, free_tcp_port_factory, free_udp_port, free_udp_port_factory, monkeypatch, platformdirs_isolated, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, subtests, tmp_low_volume_wav, tmp_path, tmp_path_factory, tmp_silent_wav, tmp_wav, tmpdir, tmpdir_factory, unvoiced_samples, voiced_samples
+>       use 'pytest --fixtures [testpath]' for help on them.
+
+C:\Users\MyPc\.config\freebuff-desktop\local-projects\a25a264b-afc6-40dc-976c-874dac4ea154\tests\test_audio.py:15
+_____________ ERROR at setup of test_stereo_is_converted_to_mono ______________
+file C:\Users\MyPc\.config\freebuff-desktop\local-projects\a25a264b-afc6-40dc-976c-874dac4ea154\tests\test_audio.py, line 24
+  def test_stereo_is_converted_to_mono(stereo_wav):
+E       fixture 'stereo_wav' not found
+>       available fixtures: anyio_backend, anyio_backend_name, anyio_backend_options, cache, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, cfg, doctest_namespace, free_tcp_port, free_tcp_port_factory, free_udp_port, free_udp_port_factory, monkeypatch, platformdirs_isolated, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, subtests, tmp_low_volume_wav, tmp_path, tmp_path_factory, tmp_silent_wav, tmp_wav, tmpdir, tmpdir_factory, unvoiced_samples, voiced_samples
+>       use 'pytest --fixtures [testpath]' for help on them.
+
+C:\Users\MyPc\.config\freebuff-desktop\local-projects\a25a264b-afc6-40dc-976c-874dac4ea154\tests\test_audio.py:24
+______________ ERROR at setup of test_resampling_to_target_rate _______________
+file C:\Users\MyPc\.config\freebuff-desktop\local-projects\a25a264b-afc6-40dc-976c-874dac4ea154\tests\test_audio.py, line 30
+  def test_resampling_to_target_rate(wav_path):
+E       fixture 'wav_path' not found
+>       available fixtures: anyio_backend, anyio_backend_name, anyio_backend_options, cache, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, cfg, doctest_namespace, free_tcp_port, free_tcp_port_factory, free_udp_port, free_udp_port_factory, monkeypatch, platformdirs_isolated, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, subtests, tmp_low_volume_wav, tmp_path, tmp_path_factory, tmp_silent_wav, tmp_wav, tmpdir, tmpdir_factory, unvoiced_samples, voiced_samples
+>       use 'pytest --fixtures [testpath]' for help on them.
+
+C:\Users\MyPc\.config\freebuff-desktop\local-projects\a25a264b-afc6-40dc-976c-874dac4ea154\tests\test_audio.py:30
+__________________ ERROR at setup of test_empty_file_raises ___________________
+file C:\Users\MyPc\.config\freebuff-desktop\local-projects\a25a264b-afc6-40dc-976c-874dac4ea154\tests\test_audio.py, line 41
+  def test_empty_file_raises(empty_wav):
+E       fixture 'empty_wav' not found
+>       available fixtures: anyio_backend, anyio_backend_name, anyio_backend_options, cache, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, cfg, doctest_namespace, free_tcp_port, free_tcp_port_factory, free_udp_port, free_udp_port_factory, monkeypatch, platformdirs_isolated, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, subtests, tmp_low_volume_wav, tmp_path, tmp_path_factory, tmp_silent_wav, tmp_wav, tmpdir, tmpdir_factory, unvoiced_samples, voiced_samples
+>       use 'pytest --fixtures [testpath]' for help on them.
+
+C:\Users\MyPc\.config\freebuff-desktop\local-projects\a25a264b-afc6-40dc-976c-874dac4ea154\tests\test_audio.py:41
+_________________ ERROR at setup of test_corrupt_file_raises __________________
+file C:\Users\MyPc\.config\freebuff-desktop\local-projects\a25a264b-afc6-40dc-976c-874dac4ea154\tests\test_audio.py, line 46
+  def test_corrupt_file_raises(corrupt_wav):
+E       fixture 'corrupt_wav' not found
+>       available fixtures: anyio_backend, anyio_backend_name, anyio_backend_options, cache, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, cfg, doctest_namespace, free_tcp_port, free_tcp_port_factory, free_udp_port, free_udp_port_factory, monkeypatch, platformdirs_isolated, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, subtests, tmp_low_volume_wav, tmp_path, tmp_path_factory, tmp_silent_wav, tmp_wav, tmpdir, tmpdir_factory, unvoiced_samples, voiced_samples
+>       use 'pytest --fixtures [testpath]' for help on them.
+
+C:\Users\MyPc\.config\freebuff-desktop\local-projects\a25a264b-afc6-40dc-976c-874dac4ea154\tests\test_audio.py:46
+______________ ERROR at setup of test_silent_recording_rejected _______________
+file C:\Users\MyPc\.config\freebuff-desktop\local-projects\a25a264b-afc6-40dc-976c-874dac4ea154\tests\test_audio.py, line 51
+  def test_silent_recording_rejected(silent_wav):
+E       fixture 'silent_wav' not found
+>       available fixtures: anyio_backend, anyio_backend_name, anyio_backend_options, cache, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, cfg, doctest_namespace, free_tcp_port, free_tcp_port_factory, free_udp_port, free_udp_port_factory, monkeypatch, platformdirs_isolated, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, subtests, tmp_low_volume_wav, tmp_path, tmp_path_factory, tmp_silent_wav, tmp_wav, tmpdir, tmpdir_factory, unvoiced_samples, voiced_samples
+>       use 'pytest --fixtures [testpath]' for help on them.
+
+C:\Users\MyPc\.config\freebuff-desktop\local-projects\a25a264b-afc6-40dc-976c-874dac4ea154\tests\test_audio.py:51
+_____________ ERROR at setup of test_too_short_recording_rejected _____________
+file C:\Users\MyPc\.config\freebuff-desktop\local-projects\a25a264b-afc6-40dc-976c-874dac4ea154\tests\test_audio.py, line 56
+  def test_too_short_recording_rejected(short_wav):
+E       fixture 'short_wav' not found
+>       available fixtures: anyio_backend, anyio_backend_name, anyio_backend_options, cache, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, cfg, doctest_namespace, free_tcp_port, free_tcp_port_factory, free_udp_port, free_udp_port_factory, monkeypatch, platformdirs_isolated, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, subtests, tmp_low_volume_wav, tmp_path, tmp_path_factory, tmp_silent_wav, tmp_wav, tmpdir, tmpdir_factory, unvoiced_samples, voiced_samples
+>       use 'pytest --fixtures [testpath]' for help on them.
+
+C:\Users\MyPc\.config\freebuff-desktop\local-projects\a25a264b-afc6-40dc-976c-874dac4ea154\tests\test_audio.py:56
+___________ ERROR at setup of test_preprocess_applies_max_duration ____________
+file C:\Users\MyPc\.config\freebuff-desktop\local-projects\a25a264b-afc6-40dc-976c-874dac4ea154\tests\test_audio.py, line 72
+  def test_preprocess_applies_max_duration(wav_path):
+E       fixture 'wav_path' not found
+>       available fixtures: anyio_backend, anyio_backend_name, anyio_backend_options, cache, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, cfg, doctest_namespace, free_tcp_port, free_tcp_port_factory, free_udp_port, free_udp_port_factory, monkeypatch, platformdirs_isolated, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, subtests, tmp_low_volume_wav, tmp_path, tmp_path_factory, tmp_silent_wav, tmp_wav, tmpdir, tmpdir_factory, unvoiced_samples, voiced_samples
+>       use 'pytest --fixtures [testpath]' for help on them.
+
+C:\Users\MyPc\.config\freebuff-desktop\local-projects\a25a264b-afc6-40dc-976c-874dac4ea154\tests\test_audio.py:72
+___________ ERROR at setup of test_label_files_and_columns_detected ___________
+file C:\Users\MyPc\.config\freebuff-desktop\local-projects\a25a264b-afc6-40dc-976c-874dac4ea154\tests\test_dataset.py, line 18
+  def test_label_files_and_columns_detected(mini_daic):
+E       fixture 'mini_daic' not found
+>       available fixtures: anyio_backend, anyio_backend_name, anyio_backend_options, cache, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, cfg, doctest_namespace, free_tcp_port, free_tcp_port_factory, free_udp_port, free_udp_port_factory, monkeypatch, platformdirs_isolated, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, subtests, tmp_low_volume_wav, tmp_path, tmp_path_factory, tmp_silent_wav, tmp_wav, tmpdir, tmpdir_factory, unvoiced_samples, voiced_samples
+>       use 'pytest --fixtures [testpath]' for help on them.
+
+C:\Users\MyPc\.config\freebuff-desktop\local-projects\a25a264b-afc6-40dc-976c-874dac4ea154\tests\test_dataset.py:18
+________ ERROR at setup of test_invalid_target_is_dropped_and_reported ________
+file C:\Users\MyPc\.config\freebuff-desktop\local-projects\a25a264b-afc6-40dc-976c-874dac4ea154\tests\test_dataset.py, line 33
+  def test_invalid_target_is_dropped_and_reported(mini_daic):
+E       fixture 'mini_daic' not found
+>       available fixtures: anyio_backend, anyio_backend_name, anyio_backend_options, cache, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, cfg, doctest_namespace, free_tcp_port, free_tcp_port_factory, free_udp_port, free_udp_port_factory, monkeypatch, platformdirs_isolated, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, subtests, tmp_low_volume_wav, tmp_path, tmp_path_factory, tmp_silent_wav, tmp_wav, tmpdir, tmpdir_factory, unvoiced_samples, voiced_samples
+>       use 'pytest --fixtures [testpath]' for help on them.
+
+C:\Users\MyPc\.config\freebuff-desktop\local-projects\a25a264b-afc6-40dc-976c-874dac4ea154\tests\test_dataset.py:33
+____________ ERROR at setup of test_scores_align_with_participants ____________
+file C:\Users\MyPc\.config\freebuff-desktop\local-projects\a25a264b-afc6-40dc-976c-874dac4ea154\tests\test_dataset.py, line 47
+  def test_scores_align_with_participants(mini_daic):
+E       fixture 'mini_daic' not found
+>       available fixtures: anyio_backend, anyio_backend_name, anyio_backend_options, cache, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, cfg, doctest_namespace, free_tcp_port, free_tcp_port_factory, free_udp_port, free_udp_port_factory, monkeypatch, platformdirs_isolated, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, subtests, tmp_low_volume_wav, tmp_path, tmp_path_factory, tmp_silent_wav, tmp_wav, tmpdir, tmpdir_factory, unvoiced_samples, voiced_samples
+>       use 'pytest --fixtures [testpath]' for help on them.
+
+C:\Users\MyPc\.config\freebuff-desktop\local-projects\a25a264b-afc6-40dc-976c-874dac4ea154\tests\test_dataset.py:47
+_______ ERROR at setup of test_manifest_pairs_audio_with_correct_labels _______
+file C:\Users\MyPc\.config\freebuff-desktop\local-projects\a25a264b-afc6-40dc-976c-874dac4ea154\tests\test_dataset.py, line 59
+  def test_manifest_pairs_audio_with_correct_labels(mini_daic):
+E       fixture 'mini_daic' not found
+>       available fixtures: anyio_backend, anyio_backend_name, anyio_backend_options, cache, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, cfg, doctest_namespace, free_tcp_port, free_tcp_port_factory, free_udp_port, free_udp_port_factory, monkeypatch, platformdirs_isolated, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, subtests, tmp_low_volume_wav, tmp_path, tmp_path_factory, tmp_silent_wav, tmp_wav, tmpdir, tmpdir_factory, unvoiced_samples, voiced_samples
+>       use 'pytest --fixtures [testpath]' for help on them.
+
+C:\Users\MyPc\.config\freebuff-desktop\local-projects\a25a264b-afc6-40dc-976c-874dac4ea154\tests\test_dataset.py:59
+___________ ERROR at setup of test_session_folder_naming_discovery ____________
+file C:\Users\MyPc\.config\freebuff-desktop\local-projects\a25a264b-afc6-40dc-976c-874dac4ea154\tests\test_dataset.py, line 80
+  def test_session_folder_naming_discovery(mini_daic):
+E       fixture 'mini_daic' not found
+>       available fixtures: anyio_backend, anyio_backend_name, anyio_backend_options, cache, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, cfg, doctest_namespace, free_tcp_port, free_tcp_port_factory, free_udp_port, free_udp_port_factory, monkeypatch, platformdirs_isolated, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, subtests, tmp_low_volume_wav, tmp_path, tmp_path_factory, tmp_silent_wav, tmp_wav, tmpdir, tmpdir_factory, unvoiced_samples, voiced_samples
+>       use 'pytest --fixtures [testpath]' for help on them.
+
+C:\Users\MyPc\.config\freebuff-desktop\local-projects\a25a264b-afc6-40dc-976c-874dac4ea154\tests\test_dataset.py:80
+____ ERROR at setup of test_summary_reports_actual_counts_and_distribution ____
+file C:\Users\MyPc\.config\freebuff-desktop\local-projects\a25a264b-afc6-40dc-976c-874dac4ea154\tests\test_dataset.py, line 86
+  def test_summary_reports_actual_counts_and_distribution(mini_daic):
+E       fixture 'mini_daic' not found
+>       available fixtures: anyio_backend, anyio_backend_name, anyio_backend_options, cache, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, cfg, doctest_namespace, free_tcp_port, free_tcp_port_factory, free_udp_port, free_udp_port_factory, monkeypatch, platformdirs_isolated, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, subtests, tmp_low_volume_wav, tmp_path, tmp_path_factory, tmp_silent_wav, tmp_wav, tmpdir, tmpdir_factory, unvoiced_samples, voiced_samples
+>       use 'pytest --fixtures [testpath]' for help on them.
+
+C:\Users\MyPc\.config\freebuff-desktop\local-projects\a25a264b-afc6-40dc-976c-874dac4ea154\tests\test_dataset.py:86
+___ ERROR at setup of test_feature_vector_is_fixed_length_and_deterministic ___
+file C:\Users\MyPc\.config\freebuff-desktop\local-projects\a25a264b-afc6-40dc-976c-874dac4ea154\tests\test_features.py, line 17
+  def test_feature_vector_is_fixed_length_and_deterministic(wav_path):
+E       fixture 'wav_path' not found
+>       available fixtures: anyio_backend, anyio_backend_name, anyio_backend_options, cache, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, cfg, doctest_namespace, free_tcp_port, free_tcp_port_factory, free_udp_port, free_udp_port_factory, monkeypatch, platformdirs_isolated, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, subtests, tmp_low_volume_wav, tmp_path, tmp_path_factory, tmp_silent_wav, tmp_wav, tmpdir, tmpdir_factory, unvoiced_samples, voiced_samples
+>       use 'pytest --fixtures [testpath]' for help on them.
+
+C:\Users\MyPc\.config\freebuff-desktop\local-projects\a25a264b-afc6-40dc-976c-874dac4ea154\tests\test_features.py:17
+_______ ERROR at setup of test_expected_feature_names_match_extraction ________
+file C:\Users\MyPc\.config\freebuff-desktop\local-projects\a25a264b-afc6-40dc-976c-874dac4ea154\tests\test_features.py, line 28
+  def test_expected_feature_names_match_extraction(wav_path):
+E       fixture 'wav_path' not found
+>       available fixtures: anyio_backend, anyio_backend_name, anyio_backend_options, cache, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, cfg, doctest_namespace, free_tcp_port, free_tcp_port_factory, free_udp_port, free_udp_port_factory, monkeypatch, platformdirs_isolated, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, subtests, tmp_low_volume_wav, tmp_path, tmp_path_factory, tmp_silent_wav, tmp_wav, tmpdir, tmpdir_factory, unvoiced_samples, voiced_samples
+>       use 'pytest --fixtures [testpath]' for help on them.
+
+C:\Users\MyPc\.config\freebuff-desktop\local-projects\a25a264b-afc6-40dc-976c-874dac4ea154\tests\test_features.py:28
+__________________ ERROR at setup of test_no_infinite_values __________________
+file C:\Users\MyPc\.config\freebuff-desktop\local-projects\a25a264b-afc6-40dc-976c-874dac4ea154\tests\test_features.py, line 35
+  def test_no_infinite_values(wav_path):
+E       fixture 'wav_path' not found
+>       available fixtures: anyio_backend, anyio_backend_name, anyio_backend_options, cache, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, cfg, doctest_namespace, free_tcp_port, free_tcp_port_factory, free_udp_port, free_udp_port_factory, monkeypatch, platformdirs_isolated, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, subtests, tmp_low_volume_wav, tmp_path, tmp_path_factory, tmp_silent_wav, tmp_wav, tmpdir, tmpdir_factory, unvoiced_samples, voiced_samples
+>       use 'pytest --fixtures [testpath]' for help on them.
+
+C:\Users\MyPc\.config\freebuff-desktop\local-projects\a25a264b-afc6-40dc-976c-874dac4ea154\tests\test_features.py:35
+_____________ ERROR at setup of test_mfcc_and_core_stats_present ______________
+file C:\Users\MyPc\.config\freebuff-desktop\local-projects\a25a264b-afc6-40dc-976c-874dac4ea154\tests\test_features.py, line 43
+  def test_mfcc_and_core_stats_present(wav_path):
+E       fixture 'wav_path' not found
+>       available fixtures: anyio_backend, anyio_backend_name, anyio_backend_options, cache, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, cfg, doctest_namespace, free_tcp_port, free_tcp_port_factory, free_udp_port, free_udp_port_factory, monkeypatch, platformdirs_isolated, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, subtests, tmp_low_volume_wav, tmp_path, tmp_path_factory, tmp_silent_wav, tmp_wav, tmpdir, tmpdir_factory, unvoiced_samples, voiced_samples
+>       use 'pytest --fixtures [testpath]' for help on them.
+
+C:\Users\MyPc\.config\freebuff-desktop\local-projects\a25a264b-afc6-40dc-976c-874dac4ea154\tests\test_features.py:43
+_____ ERROR at setup of test_speech_signal_yields_voiced_pitch_and_pauses _____
+file C:\Users\MyPc\.config\freebuff-desktop\local-projects\a25a264b-afc6-40dc-976c-874dac4ea154\tests\test_features.py, line 60
+  def test_speech_signal_yields_voiced_pitch_and_pauses(wav_path):
+E       fixture 'wav_path' not found
+>       available fixtures: anyio_backend, anyio_backend_name, anyio_backend_options, cache, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, cfg, doctest_namespace, free_tcp_port, free_tcp_port_factory, free_udp_port, free_udp_port_factory, monkeypatch, platformdirs_isolated, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, subtests, tmp_low_volume_wav, tmp_path, tmp_path_factory, tmp_silent_wav, tmp_wav, tmpdir, tmpdir_factory, unvoiced_samples, voiced_samples
+>       use 'pytest --fixtures [testpath]' for help on them.
+
+C:\Users\MyPc\.config\freebuff-desktop\local-projects\a25a264b-afc6-40dc-976c-874dac4ea154\tests\test_features.py:60
+____ ERROR at setup of test_build_feature_dataset_alignment_cache_and_meta ____
+file C:\Users\MyPc\.config\freebuff-desktop\local-projects\a25a264b-afc6-40dc-976c-874dac4ea154\tests\test_train_predict.py, line 39
+  def test_build_feature_dataset_alignment_cache_and_meta(cfg, mini_daic):
+file C:\Users\MyPc\.config\freebuff-desktop\local-projects\a25a264b-afc6-40dc-976c-874dac4ea154\tests\test_train_predict.py, line 27
+  @pytest.fixture
+  def cfg(mini_daic, tmp_path):
+E       fixture 'mini_daic' not found
+>       available fixtures: anyio_backend, anyio_backend_name, anyio_backend_options, cache, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, cfg, doctest_namespace, free_tcp_port, free_tcp_port_factory, free_udp_port, free_udp_port_factory, monkeypatch, platformdirs_isolated, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, subtests, tmp_low_volume_wav, tmp_path, tmp_path_factory, tmp_silent_wav, tmp_wav, tmpdir, tmpdir_factory, unvoiced_samples, voiced_samples
+>       use 'pytest --fixtures [testpath]' for help on them.
+
+C:\Users\MyPc\.config\freebuff-desktop\local-projects\a25a264b-afc6-40dc-976c-874dac4ea154\tests\test_train_predict.py:27
+__________ ERROR at setup of test_train_evaluate_save_reload_predict __________
+file C:\Users\MyPc\.config\freebuff-desktop\local-projects\a25a264b-afc6-40dc-976c-874dac4ea154\tests\test_train_predict.py, line 78
+  def test_train_evaluate_save_reload_predict(cfg, mini_daic, tmp_path):
+file C:\Users\MyPc\.config\freebuff-desktop\local-projects\a25a264b-afc6-40dc-976c-874dac4ea154\tests\test_train_predict.py, line 27
+  @pytest.fixture
+  def cfg(mini_daic, tmp_path):
+E       fixture 'mini_daic' not found
+>       available fixtures: anyio_backend, anyio_backend_name, anyio_backend_options, cache, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, cfg, doctest_namespace, free_tcp_port, free_tcp_port_factory, free_udp_port, free_udp_port_factory, monkeypatch, platformdirs_isolated, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, subtests, tmp_low_volume_wav, tmp_path, tmp_path_factory, tmp_silent_wav, tmp_wav, tmpdir, tmpdir_factory, unvoiced_samples, voiced_samples
+>       use 'pytest --fixtures [testpath]' for help on them.
+
+C:\Users\MyPc\.config\freebuff-desktop\local-projects\a25a264b-afc6-40dc-976c-874dac4ea154\tests\test_train_predict.py:27
+================================== FAILURES ===================================
+____________ test_analyse_without_reference_keeps_wording_neutral _____________
+
+    def test_analyse_without_reference_keeps_wording_neutral():
+        block = analyse(_sample_features_pulse(), 12.0, reference=None)
+        for row in block["rows"]:
+>           assert row["comparison"] in {"measured only",
+                                         "measured only (no reference available)",
+                                         "not measured"}
+E           AssertionError: assert '—' in {'measured only', 'measured only (no reference available)', 'not measured'}
+
+tests\test_tone.py:71: AssertionError
+___________________ test_reference_uses_only_finite_values ____________________
+
+    def test_reference_uses_only_finite_values():
+        rows = [
+            {"vad_speech_ratio": 0.5, "rms_mean": 0.01},
+            {"vad_speech_ratio": float("nan"), "rms_mean": 0.02},
+            {"vad_speech_ratio": 0.7, "rms_mean": None},
+            {"vad_speech_ratio": 0.6, "rms_mean": float("inf")},
+        ]
+        ref = build_reference(rows, corpus="test")
+        assert ref["n_measures"] >= 2
+>       assert ref["percentiles"]["vad_speech_ratio"]["n"] == 2
+E       assert 3 == 2
+
+tests\test_tone.py:150: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_tone.py::test_analyse_without_reference_keeps_wording_neutral
+FAILED tests/test_tone.py::test_reference_uses_only_finite_values - assert 3 ...
+ERROR tests/test_audio.py::test_load_valid_wav
+ERROR tests/test_audio.py::test_stereo_is_converted_to_mono
+ERROR tests/test_audio.py::test_resampling_to_target_rate
+ERROR tests/test_audio.py::test_empty_file_raises
+ERROR tests/test_audio.py::test_corrupt_file_raises
+ERROR tests/test_audio.py::test_silent_recording_rejected
+ERROR tests/test_audio.py::test_too_short_recording_rejected
+ERROR tests/test_audio.py::test_preprocess_applies_max_duration
+ERROR tests/test_dataset.py::test_label_files_and_columns_detected
+ERROR tests/test_dataset.py::test_invalid_target_is_dropped_and_reported
+ERROR tests/test_dataset.py::test_scores_align_with_participants
+ERROR tests/test_dataset.py::test_manifest_pairs_audio_with_correct_labels
+ERROR tests/test_dataset.py::test_session_folder_naming_discovery
+ERROR tests/test_dataset.py::test_summary_reports_actual_counts_and_distribution
+ERROR tests/test_features.py::test_feature_vector_is_fixed_length_and_deterministic
+ERROR tests/test_features.py::test_expected_feature_names_match_extraction
+ERROR tests/test_features.py::test_no_infinite_values
+ERROR tests/test_features.py::test_mfcc_and_core_stats_present
+ERROR tests/test_features.py::test_speech_signal_yields_voiced_pitch_and_pauses
+ERROR tests/test_train_predict.py::test_build_feature_dataset_alignment_cache_and_meta
+ERROR tests/test_train_predict.py::test_train_evaluate_save_reload_predict
+2 failed, 22 passed, 21 errors in 42.59s

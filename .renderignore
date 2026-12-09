@@ -1,0 +1,18 @@
+# Files Render does not need. The build only installs requirements.txt and
+# starts app/streamlit_app.py, which needs artefacts/model_bundle.joblib.
+artifacts/feature_cache
+artifacts/archive
+artifacts/reports/project_chat_record.pdf
+experiments
+deck
+node_modules
+.venv
+.tmp
+.run
+logs
+vercel
+src
+public
+dist
+*.wav
+*.zip

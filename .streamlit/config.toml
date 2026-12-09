@@ -1,0 +1,6 @@
+[server]
+# A 20-minute 16 kHz mono WAV is about 38 MB. 50 MB allows that with headroom.
+maxUploadSize = 50
+
+[browser]
+gatherUsageStats = false

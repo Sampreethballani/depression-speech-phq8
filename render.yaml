@@ -1,0 +1,34 @@
+# Render Blueprint for the Streamlit web service.
+# Dashboard equivalent: New > Web Service, then copy the build and start
+# commands below. Free plan is fine for a demo but sleeps after idle, which
+# gives a slow cold start. Change to "starter" for a smoother demo.
+services:
+  - type: web
+    name: depression-speech-phq8
+    runtime: python
+    # free = 512 MB RAM. Measured peak for one prediction: 159 MB after imports,
+    # 453 MB for a 5-minute clip, 677 MB for 10 minutes, 1123 MB for 20 minutes
+    # (scripts/measure_prediction.py). Uploads longer than about 5 minutes need
+    # the starter plan (2 GB).
+    plan: free # change to starter for a smoother demo
+    buildCommand: pip install -r requirements.txt
+    startCommand: >-
+      streamlit run app/streamlit_app.py
+      --server.address 0.0.0.0
+      --server.port $PORT
+      --server.headless true
+      --server.maxUploadSize 50
+      --browser.gatherUsageStats false
+    healthCheckPath: /_stcore/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.5"
+      # Longest accepted upload, in seconds. 240 s fits the free plan (512 MB).
+      # Raise it on the starter plan (2 GB), e.g. 1200 for a 20-minute upload.
+      - key: MAX_AUDIO_SECONDS
+        value: "240"
+      # Optional access password. sync: false means the value is never stored
+      # in this file; set it in the Render dashboard. Leave it unset for an
+      # open app.
+      - key: APP_PASSWORD
+        sync: false

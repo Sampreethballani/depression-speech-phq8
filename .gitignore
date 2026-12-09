@@ -1,0 +1,93 @@
+# Environment
+.env
+.env.local
+.env.*
+!.env.example
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+__pycache__/
+*.pyc
+.pytest_cache/
+node_modules/
+.wrangler/
+
+# Licensed data: never committed, never deployed
+data/
+*.wav
+*.mp3
+*.flac
+*.zip
+artifacts/feature_cache/
+artifacts/archive/
+experiments/
+.run/
+
+# Temporary / scratch
+.tmp/
+*.log
+.streamlit/secrets.toml
+
+# Artifacts: keep only the deployable model bundle and the reports
+artifacts/*
+!artifacts/model_bundle.joblib
+!artifacts/reports/
+
+# The old serverless (vercel) prototype is kept in the repo for history but is
+# not the served model and is excluded from the Render build.
+vercel/
+
+# IDE / OS
+.DS_Store
+Thumbs.db
+
+# Tool state and logs
+.freebuff/
+.cloud-attachments/
+logs/
+
+# --- Another project kept in this same folder (BillShield) ---
+# It is not part of this repository, so it must never be committed here.
+BILLSHIELD.md
+SUBMISSION.md
+PROJECT_BRIEF_AND_PPT_PROMPT.md
+Chapter3_*.md
+.env.example
+src/
+public/
+index.html
+package.json
+bun.lock
+vite.config.ts
+vitest.config.ts
+tsconfig.json
+wrangler.jsonc
+deploy.json
+docs/DECISIONS.md
+scripts/inspect-env.ts
+scripts/probe-env.ts
+scripts/postbuild.mjs
+
+# Stale copy of the package made for an old Hugging Face Space upload. It is
+# not used by the Render deployment and must not look like current code.
+deploy/
+
+# --- Old scratch copies from earlier versions of this project ---
+# Superseded by depression_speech/*.py and deck/. Kept on disk, not in git.
+tone.py
+tone_final.py
+deployed_tone.py
+fix_tone.py
+make_tone_scratch.py
+_make_tone_scratch.py
+learning_curves.py
+tmp_daic_config.json
+report_model_audit.txt
+.inspect_tests_dir.py
+.tmp_inspect_tests_dir.py
+presentation.html
+presentation.md
+presentation.pdf-ready.html
+artifacts/reports/project_chat_record.*

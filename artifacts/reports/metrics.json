@@ -1,0 +1,594 @@
+{
+  "feature_names": [
+    "mfcc01_mean",
+    "mfcc01_std",
+    "mfcc01_median",
+    "mfcc01_iqr",
+    "mfcc01_min",
+    "mfcc01_max",
+    "mfcc02_mean",
+    "mfcc02_std",
+    "mfcc02_median",
+    "mfcc02_iqr",
+    "mfcc02_min",
+    "mfcc02_max",
+    "mfcc03_mean",
+    "mfcc03_std",
+    "mfcc03_median",
+    "mfcc03_iqr",
+    "mfcc03_min",
+    "mfcc03_max",
+    "mfcc04_mean",
+    "mfcc04_std",
+    "mfcc04_median",
+    "mfcc04_iqr",
+    "mfcc04_min",
+    "mfcc04_max",
+    "mfcc05_mean",
+    "mfcc05_std",
+    "mfcc05_median",
+    "mfcc05_iqr",
+    "mfcc05_min",
+    "mfcc05_max",
+    "mfcc06_mean",
+    "mfcc06_std",
+    "mfcc06_median",
+    "mfcc06_iqr",
+    "mfcc06_min",
+    "mfcc06_max",
+    "mfcc07_mean",
+    "mfcc07_std",
+    "mfcc07_median",
+    "mfcc07_iqr",
+    "mfcc07_min",
+    "mfcc07_max",
+    "mfcc08_mean",
+    "mfcc08_std",
+    "mfcc08_median",
+    "mfcc08_iqr",
+    "mfcc08_min",
+    "mfcc08_max",
+    "mfcc09_mean",
+    "mfcc09_std",
+    "mfcc09_median",
+    "mfcc09_iqr",
+    "mfcc09_min",
+    "mfcc09_max",
+    "mfcc10_mean",
+    "mfcc10_std",
+    "mfcc10_median",
+    "mfcc10_iqr",
+    "mfcc10_min",
+    "mfcc10_max",
+    "mfcc11_mean",
+    "mfcc11_std",
+    "mfcc11_median",
+    "mfcc11_iqr",
+    "mfcc11_min",
+    "mfcc11_max",
+    "mfcc12_mean",
+    "mfcc12_std",
+    "mfcc12_median",
+    "mfcc12_iqr",
+    "mfcc12_min",
+    "mfcc12_max",
+    "mfcc13_mean",
+    "mfcc13_std",
+    "mfcc13_median",
+    "mfcc13_iqr",
+    "mfcc13_min",
+    "mfcc13_max",
+    "mfcc14_mean",
+    "mfcc14_std",
+    "mfcc14_median",
+    "mfcc14_iqr",
+    "mfcc14_min",
+    "mfcc14_max",
+    "mfcc15_mean",
+    "mfcc15_std",
+    "mfcc15_median",
+    "mfcc15_iqr",
+    "mfcc15_min",
+    "mfcc15_max",
+    "mfcc16_mean",
+    "mfcc16_std",
+    "mfcc16_median",
+    "mfcc16_iqr",
+    "mfcc16_min",
+    "mfcc16_max",
+    "mfcc17_mean",
+    "mfcc17_std",
+    "mfcc17_median",
+    "mfcc17_iqr",
+    "mfcc17_min",
+    "mfcc17_max",
+    "mfcc18_mean",
+    "mfcc18_std",
+    "mfcc18_median",
+    "mfcc18_iqr",
+    "mfcc18_min",
+    "mfcc18_max",
+    "mfcc19_mean",
+    "mfcc19_std",
+    "mfcc19_median",
+    "mfcc19_iqr",
+    "mfcc19_min",
+    "mfcc19_max",
+    "mfcc20_mean",
+    "mfcc20_std",
+    "mfcc20_median",
+    "mfcc20_iqr",
+    "mfcc20_min",
+    "mfcc20_max",
+    "mfccd01_mean",
+    "mfccd01_std",
+    "mfccd02_mean",
+    "mfccd02_std",
+    "mfccd03_mean",
+    "mfccd03_std",
+    "mfccd04_mean",
+    "mfccd04_std",
+    "mfccd05_mean",
+    "mfccd05_std",
+    "mfccd06_mean",
+    "mfccd06_std",
+    "mfccd07_mean",
+    "mfccd07_std",
+    "mfccd08_mean",
+    "mfccd08_std",
+    "mfccd09_mean",
+    "mfccd09_std",
+    "mfccd10_mean",
+    "mfccd10_std",
+    "mfccd11_mean",
+    "mfccd11_std",
+    "mfccd12_mean",
+    "mfccd12_std",
+    "mfccd13_mean",
+    "mfccd13_std",
+    "mfccd14_mean",
+    "mfccd14_std",
+    "mfccd15_mean",
+    "mfccd15_std",
+    "mfccd16_mean",
+    "mfccd16_std",
+    "mfccd17_mean",
+    "mfccd17_std",
+    "mfccd18_mean",
+    "mfccd18_std",
+    "mfccd19_mean",
+    "mfccd19_std",
+    "mfccd20_mean",
+    "mfccd20_std",
+    "rms_mean",
+    "rms_std",
+    "rms_median",
+    "rms_iqr",
+    "rms_min",
+    "rms_max",
+    "zcr_mean",
+    "zcr_std",
+    "zcr_median",
+    "zcr_iqr",
+    "zcr_min",
+    "zcr_max",
+    "spectral_centroid_mean",
+    "spectral_centroid_std",
+    "spectral_centroid_median",
+    "spectral_centroid_iqr",
+    "spectral_centroid_min",
+    "spectral_centroid_max",
+    "spectral_bandwidth_mean",
+    "spectral_bandwidth_std",
+    "spectral_bandwidth_median",
+    "spectral_bandwidth_iqr",
+    "spectral_bandwidth_min",
+    "spectral_bandwidth_max",
+    "spectral_rolloff_mean",
+    "spectral_rolloff_std",
+    "spectral_rolloff_median",
+    "spectral_rolloff_iqr",
+    "spectral_rolloff_min",
+    "spectral_rolloff_max",
+    "spectral_flatness_mean",
+    "spectral_flatness_std",
+    "spectral_flatness_median",
+    "spectral_flatness_iqr",
+    "spectral_flatness_min",
+    "spectral_flatness_max",
+    "pitch_mean",
+    "pitch_std",
+    "pitch_median",
+    "pitch_iqr",
+    "pitch_min",
+    "pitch_max",
+    "pitch_voiced_ratio",
+    "vad_speech_ratio",
+    "vad_pause_count",
+    "vad_pause_mean_sec",
+    "vad_pause_max_sec",
+    "vad_pause_ratio",
+    "vad_rate_per_sec"
+  ],
+  "feature_config": {
+    "n_mfcc": 20,
+    "n_fft": 512,
+    "hop_length": 256,
+    "n_mels": 40,
+    "fmin": 60.0,
+    "fmax": 400.0,
+    "pitch_hop_length": 512,
+    "min_pause_sec": 0.25
+  },
+  "audio_config": {
+    "sample_rate": 16000,
+    "min_duration_sec": 10.0,
+    "max_duration_sec": null,
+    "silence_db": -60.0
+  },
+  "target": {
+    "name": "PHQ-8 total score",
+    "min": 0,
+    "max": 24,
+    "binary_threshold": 10
+  },
+  "metrics": {
+    "generated_at": "2026-11-04T10:02:35+0530",
+    "best_model": "elasticnet",
+    "cv_folds": 5,
+    "cv": {
+      "dummy_mean": {
+        "cv_mae": 4.399279379157429,
+        "refit_cv_mae": 4.399279379157429,
+        "best_params": {}
+      },
+      "ridge": {
+        "cv_mae": 3.7038657911827784,
+        "refit_cv_mae": 3.6996263086840515,
+        "best_params": {
+          "model__alpha": 100.0
+        }
+      },
+      "elasticnet": {
+        "cv_mae": 3.5973039326501874,
+        "refit_cv_mae": 3.512464345273405,
+        "best_params": {
+          "model__alpha": 1.0,
+          "model__l1_ratio": 0.5
+        }
+      },
+      "random_forest": {
+        "cv_mae": 3.8671353111703106,
+        "refit_cv_mae": 3.792490909090909,
+        "best_params": {
+          "model__max_features": 0.5,
+          "model__min_samples_leaf": 1
+        }
+      },
+      "ridge_select": {
+        "cv_mae": 3.9123094920063233,
+        "refit_cv_mae": 3.7573705696115347,
+        "best_params": {
+          "model__alpha": 30.0
+        }
+      },
+      "elasticnet_select": {
+        "cv_mae": 3.8020633196900855,
+        "refit_cv_mae": 3.7214014421852903,
+        "best_params": {
+          "model__alpha": 1.0,
+          "model__l1_ratio": 0.5
+        }
+      }
+    },
+    "holdout_partition": "dev",
+    "holdout_regression": {
+      "n": 6,
+      "mae": 6.6113533053875715,
+      "rmse": 8.977644816024029,
+      "r2": -0.5433679957109532,
+      "pearson_r": -0.5272227448771309
+    },
+    "holdout_classification": {
+      "threshold": 10,
+      "n": 6,
+      "available": true,
+      "accuracy": 0.5,
+      "balanced_accuracy": 0.5,
+      "f1": 0.0,
+      "roc_auc": null
+    },
+    "baseline_dummy": {
+      "cv_mae": 4.399279379157429,
+      "holdout_regression": {
+        "n": 6,
+        "mae": 6.464052287581699,
+        "rmse": 8.28832134181155,
+        "r2": -0.3154605020982111,
+        "pearson_r": -8.193723104711426e-17
+      }
+    },
+    "n_train": 51,
+    "n_holdout": 6,
+    "n_participants_used": 57,
+    "target": "PHQ-8 total score (0-24)"
+  },
+  "split_mode": "official_partitions",
+  "split_report": {
+    "mode": "official_partitions",
+    "rows_per_partition": {
+      "train": 51,
+      "dev": 6,
+      "test": 0
+    },
+    "participants_per_partition": {
+      "train": 51,
+      "dev": 6,
+      "test": 0
+    },
+    "participant_overlap": {},
+    "duplicate_participants_within_train": 0,
+    "train_rows_missing_target": 0,
+    "multi_row_participants_in_train": false,
+    "target_leakage_columns_check": "features exclude all label columns (phq8_score, phq8_binary, split)"
+  },
+  "dataset": {
+    "name": "DAIC-WOZ",
+    "root": "data/daic_woz (training-host path withheld)",
+    "n_sessions_processed": 57,
+    "n_labeled_sessions": 57,
+    "n_failures": 0,
+    "feature_fingerprint": "1f1fe3cbad4183d6103e38aa1c7cdba72a750da10974bbf6111d151bada23f2a"
+  },
+  "importance": [
+    {
+      "feature": "mfcc12_mean",
+      "weight": 0.7866342350926193
+    },
+    {
+      "feature": "mfccd16_mean",
+      "weight": 0.6031811652796083
+    },
+    {
+      "feature": "mfcc13_min",
+      "weight": 0.4912555716149179
+    },
+    {
+      "feature": "spectral_centroid_median",
+      "weight": 0.4717088207995981
+    },
+    {
+      "feature": "mfcc05_max",
+      "weight": 0.45155526131904405
+    },
+    {
+      "feature": "mfcc04_median",
+      "weight": 0.3953629024641955
+    },
+    {
+      "feature": "spectral_flatness_median",
+      "weight": 0.35342035386515647
+    },
+    {
+      "feature": "mfcc07_min",
+      "weight": 0.3160350129245957
+    },
+    {
+      "feature": "vad_pause_count",
+      "weight": 0.27176116415002843
+    },
+    {
+      "feature": "mfcc02_max",
+      "weight": 0.2684810006967307
+    },
+    {
+      "feature": "spectral_rolloff_median",
+      "weight": 0.2402583471168496
+    },
+    {
+      "feature": "mfcc12_std",
+      "weight": 0.23302115091733375
+    },
+    {
+      "feature": "mfcc08_max",
+      "weight": 0.22504080125754036
+    },
+    {
+      "feature": "mfccd11_mean",
+      "weight": 0.21634705845417465
+    },
+    {
+      "feature": "rms_min",
+      "weight": 0.21371408989894816
+    },
+    {
+      "feature": "mfcc12_iqr",
+      "weight": 0.2058770128013687
+    },
+    {
+      "feature": "mfcc12_median",
+      "weight": 0.18577270116034147
+    },
+    {
+      "feature": "mfcc16_max",
+      "weight": 0.1695341829264413
+    },
+    {
+      "feature": "mfccd19_mean",
+      "weight": 0.1474412184129171
+    },
+    {
+      "feature": "mfcc12_min",
+      "weight": 0.1306002203364279
+    },
+    {
+      "feature": "mfcc06_median",
+      "weight": 0.11870536760645112
+    },
+    {
+      "feature": "spectral_bandwidth_iqr",
+      "weight": 0.11617219207670973
+    },
+    {
+      "feature": "spectral_bandwidth_max",
+      "weight": 0.10016047059701043
+    },
+    {
+      "feature": "mfcc07_std",
+      "weight": 0.07514712598274148
+    },
+    {
+      "feature": "mfccd18_mean",
+      "weight": 0.052355971233321676
+    }
+  ],
+  "trained_at": "2026-11-04T10:02:35+0530",
+  "library_versions": {
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "pandas": "3.1.0",
+    "librosa": "1.0.0",
+    "scikit-learn": "1.9.1",
+    "joblib": "1.6.0",
+    "soundfile": "0.14.0"
+  },
+  "disclaimer": "Research/education prototype. Estimates derived from speech are not a diagnosis of depression.",
+  "canonical_run": {
+    "note": "Single source of truth. Reproduced from the cached feature table and the saved bundle by scripts/analysis.py; the dev partition was never used for fitting, tuning or selection.",
+    "dataset": "DAIC-WOZ (local subset with audio)",
+    "n_sessions_in_cache": 57,
+    "n_labeled": 57,
+    "n_train": 51,
+    "n_holdout": 6,
+    "n_unlabeled_in_cache": 0,
+    "final_fit_included": {
+      "participants": 51,
+      "partition": "train only",
+      "dev_excluded_from": [
+        "imputer",
+        "scaler",
+        "feature selection",
+        "model fit",
+        "hyper-parameter search"
+      ]
+    },
+    "n_train_participants": 51,
+    "n_holdout_participants": 6,
+    "model": {
+      "type": "elasticnet",
+      "pipeline": "median impute -> standardise -> ElasticNet",
+      "alpha": 1.0,
+      "l1_ratio": 0.5,
+      "max_iter": 100000,
+      "seed": 42,
+      "n_features": 209
+    },
+    "cv": {
+      "protocol": "5-fold participant-grouped KFold on the training partition; one fit per fold; MAE outside each fold",
+      "folds": [
+        {
+          "fold": 1,
+          "n_test_participants": 11,
+          "model_mae": 4.503639239536314,
+          "mean_baseline_mae": 5.115909090909091
+        },
+        {
+          "fold": 2,
+          "n_test_participants": 10,
+          "model_mae": 3.1917537353331165,
+          "mean_baseline_mae": 4.670731707317073
+        },
+        {
+          "fold": 3,
+          "n_test_participants": 10,
+          "model_mae": 3.398878130601335,
+          "mean_baseline_mae": 3.7
+        },
+        {
+          "fold": 4,
+          "n_test_participants": 10,
+          "model_mae": 4.059792698056186,
+          "mean_baseline_mae": 4.5
+        },
+        {
+          "fold": 5,
+          "n_test_participants": 10,
+          "model_mae": 2.40825792284007,
+          "mean_baseline_mae": 4.009756097560976
+        }
+      ],
+      "model_mae_mean": 3.512464345273405,
+      "mean_baseline_mae_mean": 4.399279379157429,
+      "model_better_than_baseline_in_folds": 5,
+      "n_folds": 5,
+      "oof_mae": 3.531899147121696,
+      "oof_regression_slope": 0.3022613827346642,
+      "oof_scatter": "artifacts/reports/oof_predicted_vs_true.svg"
+    },
+    "holdout": {
+      "partition": "dev",
+      "n": 6,
+      "model_mae": 6.6113533053875715,
+      "mean_baseline_mae": 6.464052287581699,
+      "median_baseline_mae": 6.666666666666667,
+      "median_baseline_value": 7.0,
+      "model_minus_mean_baseline": 0.1473010178058729,
+      "model_minus_median_baseline": -0.055313361279095474
+    },
+    "bootstrap_95": {
+      "model_mae": {
+        "point": 6.6113533053875715,
+        "low": 2.2262539649396977,
+        "high": 11.607791208240345,
+        "n_boot": 2000
+      },
+      "mean_baseline_mae": {
+        "point": 6.464052287581699,
+        "low": 2.6666666666666665,
+        "high": 10.797385620915032,
+        "n_boot": 2000
+      },
+      "median_baseline_mae": {
+        "point": 6.666666666666667,
+        "low": 2.6666666666666665,
+        "high": 11.004166666666643,
+        "n_boot": 2000
+      },
+      "difference_model_minus_mean_baseline": {
+        "point": 0.1473010178058729,
+        "low": -0.7238397885661861,
+        "high": 1.0603507560791223,
+        "n_boot": 2000
+      },
+      "difference_model_minus_median_baseline": {
+        "point": -0.055313361279095474,
+        "low": -1.150603694961176,
+        "high": 0.8021982708100079,
+        "n_boot": 2000
+      },
+      "method": "percentile bootstrap, participants resampled with replacement, 2000 draws, seed 42"
+    },
+    "screening_at_10": {
+      "threshold": 10,
+      "n": 6,
+      "available": true,
+      "accuracy": 0.5,
+      "balanced_accuracy": 0.5,
+      "f1": 0.0,
+      "roc_auc": null
+    },
+    "seed": 42,
+    "wilcoxon_note": "A Wilcoxon signed-rank test on 5 CV folds gave p = 0.062 in the earlier experiment report; that is not significant, and 5 folds is too few for a stable test.",
+    "verdict": {
+      "beats_mean_baseline_in_cv": true,
+      "beats_mean_baseline_on_holdout": false,
+      "holdout_difference_ci_excludes_zero": false,
+      "cv_and_holdout_agree": false
+    },
+    "severe_case_example": {
+      "true_band": "Severe",
+      "estimate": 6.49,
+      "participant_id_withheld": true
+    }
+  }
+}

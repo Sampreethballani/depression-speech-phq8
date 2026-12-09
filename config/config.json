@@ -1,0 +1,41 @@
+{
+  "dataset": {
+    "name": "DAIC-WOZ",
+    "root": "data/daic_woz",
+    "id_column": "Participant_ID",
+    "target_column": "PHQ8_Score",
+    "binary_column": "PHQ8_Binary",
+    "binary_threshold": 10,
+    "label_file_globs": [
+      "train_split_Depression_AVEC2017.csv",
+      "dev_split_Depression_AVEC2017.csv",
+      "test_split_Depression_AVEC2017.csv",
+      "full_test_split.csv"
+    ]
+  },
+  "audio": {
+    "sample_rate": 16000,
+    "min_duration_sec": 10.0,
+    "max_duration_sec": null,
+    "silence_db": -60.0
+  },
+  "features": {
+    "n_mfcc": 20,
+    "n_fft": 512,
+    "hop_length": 256,
+    "n_mels": 40,
+    "fmin": 60.0,
+    "fmax": 400.0,
+    "pitch_hop_length": 512,
+    "min_pause_sec": 0.25
+  },
+  "training": {
+    "seed": 42,
+    "cv_folds": 5,
+    "test_size": 0.3
+  },
+  "artifacts_dir": "artifacts",
+  "cache_dir": "artifacts/feature_cache",
+  "model_path": "artifacts/model_bundle.joblib",
+  "reports_dir": "artifacts/reports"
+}
